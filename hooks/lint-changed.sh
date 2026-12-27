@@ -2,7 +2,8 @@
 # PostToolUse hook: after Claude edits or writes a TS/JS file, lint just that file.
 # On lint errors, exit 2 so the errors are shown back to Claude to fix.
 input=$(cat)
-file=$(jq -r '.tool_input.file_path // ""' <<<"$input" 2>/dev/null | tr -d '\r')  # strip CR from native jq on Windows
+source "$(dirname "${BASH_SOURCE[0]}")/json-get.sh"
+file=$(json_get .tool_input.file_path 2>/dev/null)
 
 case "$file" in
   *.ts|*.tsx|*.js|*.jsx) ;;

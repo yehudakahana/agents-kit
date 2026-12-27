@@ -48,4 +48,12 @@ chmod +x "$tmp/packages/ui/node_modules/.bin/eslint"
 check "finds package eslint"   2 "$(run lint-changed.sh "{\"tool_input\":{\"file_path\":\"$tmp/packages/ui/src/b.js\"}}" "$tmp")"
 rm -rf "$tmp"
 
+# Same block-dangerous checks without jq on PATH (falls back to node)
+nojq=$(mktemp -d); for b in bash node cat dirname tr grep mktemp; do ln -s "$(command -v $b)" "$nojq/$b"; done
+runnojq() { printf '%s' "$2" | PATH="$nojq" bash "$H/$1" >/dev/null 2>&1; echo $?; }
+check "no jq: blocks rm -rf"   2 "$(runnojq block-dangerous.sh '{"tool_input":{"command":"rm -rf dist"}}')"
+check "no jq: allows ls"       0 "$(runnojq block-dangerous.sh '{"tool_input":{"command":"ls"}}')"
+check "no jq: blocks bad JSON" 2 "$(runnojq block-dangerous.sh 'not json')"
+rm -rf "$nojq"
+
 exit $fail
