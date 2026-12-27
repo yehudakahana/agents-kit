@@ -21,14 +21,14 @@ No keys, no project-specific data. Installs into the project only.
 
 **As a Claude Code plugin (recommended).** Inside Claude Code:
 ```
-/plugin install agents-kit --marketplace yehudakahana/agents-kit
+/plugin install agents-kit-yk --marketplace yehudakahana/agents-kit
 ```
 Or from the shell:
 ```bash
 claude plugin marketplace add yehudakahana/agents-kit
-claude plugin install agents-kit@yehudakahana-agents-kit
+claude plugin install agents-kit-yk@yehudakahana-agents-kit
 ```
-Skills run as `/agents-kit:plan-first`, `/agents-kit:verify` and so on. Hooks load with the plugin.
+Skills run as `/agents-kit-yk:plan-first`, `/agents-kit-yk:verify` and so on. Hooks load with the plugin.
 
 **Or copy into one project's `.claude/`** (no plugin):
 ```bash
