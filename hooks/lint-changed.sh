@@ -11,10 +11,11 @@ esac
 
 [ -f "$file" ] || exit 0
 
-# No eslint in this project: skip instead of blocking every edit
-npx --no-install eslint --version >/dev/null 2>&1 || exit 0
+# Use the project's local eslint directly (no npx startup cost); skip if the project has none
+eslint="${CLAUDE_PROJECT_DIR:-.}/node_modules/.bin/eslint"
+[ -f "$eslint" ] || exit 0
 
-if ! out=$(npx --no-install eslint "$file" 2>&1); then
+if ! out=$("$eslint" "$file" 2>&1); then
   echo "ESLint errors in $file:" >&2
   echo "$out" >&2
   exit 2
