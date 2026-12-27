@@ -1,6 +1,6 @@
 {
   "name": "agents-kit-yk",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Frontend Claude Code setup: plan/review/verify skills, a read-only reviewer subagent, and lint + safety hooks",
   "author": { "name": "Yehuda Kahana" },
   "repository": "https://github.com/yehudakahana/agents-kit-yk"

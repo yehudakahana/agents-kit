@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
-# SessionStart hook: stdout is added to Claude's context at the start of every session.
+# SessionStart + UserPromptSubmit hook: stdout is added to Claude's context,
+# so the rule is restated on every prompt instead of fading in long sessions.
 cat <<'RULE'
-Response rule (from the agents-kit-yk plugin):
-- Every reply: cover only the 3 most important points, in at most 3 lines.
-- End with a one-line offer to go deeper on any of them.
-- Exceptions: code, diffs, plans you are asked to write, and anything the user explicitly asks to be detailed.
+Reply length rule (agents-kit-yk plugin), applies to every reply:
+- The whole reply is at most 3 lines: one short line for each of the 3 most important points.
+- No headings, no extra sections, no caveats list, no rerun instructions. Drop everything else.
+- Then one last line offering to go deeper on any point.
+- Exceptions only: code or a diff the user asked for, a file you were asked to write, or when the user explicitly asks for detail.
 - Reply in the user's language.
 RULE
