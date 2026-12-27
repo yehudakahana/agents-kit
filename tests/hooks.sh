@@ -20,7 +20,7 @@ check "allows ls"              0 "$(run block-dangerous.sh '{"tool_input":{"comm
 check "blocks invalid JSON"    2 "$(run block-dangerous.sh 'not json')"
 
 # brief-answers.sh (SessionStart): exits 0 and prints the rule
-check "brief rule printed"     0 "$(bash "$H/brief-answers.sh" | grep -q "3 most important points"; echo $?)"
+check "brief rule printed"     0 "$(bash "$H/brief-answers.sh" | grep -q "at most 3 lines"; echo $?)"
 
 # lint-changed.sh
 tmp=$(mktemp -d)

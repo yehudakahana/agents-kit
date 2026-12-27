@@ -12,7 +12,7 @@ No keys, no project-specific data. Installs into the project only.
 | Skill | `skills/verify` | Runs lint, type-check, tests, build; prefers affected projects in a monorepo |
 | Subagent | `agents/frontend-reviewer.md` | Read-only reviewer with limited tools (Read, Glob, Grep) |
 | Hook | `hooks/lint-changed.sh` | After each edit, lints the changed file and feeds errors back to Claude |
-| Hook | `hooks/brief-answers.sh` | At session start, tells Claude: 3 main points, max 3 lines, offer to go deeper |
+| Hook | `hooks/brief-answers.sh` | On session start and every prompt, tells Claude: whole reply max 3 lines (3 main points), then offer to go deeper |
 | Hook | `hooks/block-dangerous.sh` | Blocks `rm -rf`, force push and hard reset before they run |
 | CI agent | `.github/workflows/claude-pr-review.yml` | Reviews every PR automatically and posts inline comments |
 | Headless | `scripts/explain-slow-build.sh` | `claude -p` example: analyzes a CI log and suggests fixes |
