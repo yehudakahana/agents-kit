@@ -36,7 +36,7 @@ Skills run as `/agents-kit-yk:plan-first`, `/agents-kit-yk:verify` and so on. Ho
 git clone --depth 1 https://github.com/yehudakahana/agents-kit-yk /tmp/agents-kit-yk && bash /tmp/agents-kit-yk/install.sh
 ```
 
-Hooks need `jq` and bash (on Windows: Git Bash, `winget install jqlang.jq`). The CI workflow needs the Claude GitHub App and an `ANTHROPIC_API_KEY` secret.
+Hooks need bash (on Windows, Git Bash) and either `jq` or `node` on PATH. The CI workflow needs the Claude GitHub App and an `ANTHROPIC_API_KEY` secret.
 
 ## Design choices
 - **Skills** hold team knowledge and load only when relevant.
