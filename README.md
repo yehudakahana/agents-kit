@@ -1,4 +1,4 @@
-# agents-kit
+# agents-kit-yk
 
 A small, general setup for working with Claude Code on any frontend repo.
 No keys, no project-specific data. Installs into the project only.
@@ -12,17 +12,30 @@ No keys, no project-specific data. Installs into the project only.
 | Skill | `skills/verify` | Runs lint, type-check, tests, build; prefers affected projects in a monorepo |
 | Subagent | `agents/frontend-reviewer.md` | Read-only reviewer with limited tools (Read, Glob, Grep) |
 | Hook | `hooks/lint-changed.sh` | After each edit, lints the changed file and feeds errors back to Claude |
+| Hook | `hooks/brief-answers.sh` | At session start, tells Claude: 3 main points, max 3 lines, offer to go deeper |
 | Hook | `hooks/block-dangerous.sh` | Blocks `rm -rf`, force push and hard reset before they run |
 | CI agent | `.github/workflows/claude-pr-review.yml` | Reviews every PR automatically and posts inline comments |
 | Headless | `scripts/explain-slow-build.sh` | `claude -p` example: analyzes a CI log and suggests fixes |
 | Template | `CLAUDE.template.md` | Skeleton for a project CLAUDE.md |
 
 ## Install
-```bash
-git clone https://github.com/yehudakahana/agents-kit.git /tmp/agents-kit
-cd <target-repo>
-bash /tmp/agents-kit/install.sh
+
+**As a Claude Code plugin (recommended).** Inside Claude Code:
 ```
+/plugin install agents-kit-yk --marketplace yehudakahana/agents-kit-yk
+```
+Or from the shell:
+```bash
+claude plugin marketplace add yehudakahana/agents-kit-yk
+claude plugin install agents-kit-yk@yehudakahana-agents-kit
+```
+Skills run as `/agents-kit-yk:plan-first`, `/agents-kit-yk:verify` and so on. Hooks load with the plugin.
+
+**Or copy into one project's `.claude/`** (no plugin):
+```bash
+git clone --depth 1 https://github.com/yehudakahana/agents-kit-yk /tmp/agents-kit-yk && bash /tmp/agents-kit-yk/install.sh
+```
+
 Hooks need `jq` and bash (on Windows: Git Bash, `winget install jqlang.jq`). The CI workflow needs the Claude GitHub App and an `ANTHROPIC_API_KEY` secret.
 
 ## Design choices
