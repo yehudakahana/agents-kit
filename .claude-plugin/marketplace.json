@@ -1,0 +1,12 @@
+{
+  "name": "yehudakahana-agents-kit",
+  "description": "Yehuda Kahana's Claude Code plugins",
+  "owner": { "name": "Yehuda Kahana" },
+  "plugins": [
+    {
+      "name": "agents-kit",
+      "source": "./",
+      "description": "Plan/review/verify skills, a read-only reviewer subagent, and lint + safety hooks"
+    }
+  ]
+}

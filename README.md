@@ -18,11 +18,23 @@ No keys, no project-specific data. Installs into the project only.
 | Template | `CLAUDE.template.md` | Skeleton for a project CLAUDE.md |
 
 ## Install
-```bash
-git clone https://github.com/yehudakahana/agents-kit.git /tmp/agents-kit
-cd <target-repo>
-bash /tmp/agents-kit/install.sh
+
+**As a Claude Code plugin (recommended).** Inside Claude Code:
 ```
+/plugin install agents-kit --marketplace yehudakahana/agents-kit
+```
+Or from the shell:
+```bash
+claude plugin marketplace add yehudakahana/agents-kit
+claude plugin install agents-kit@yehudakahana-agents-kit
+```
+Skills run as `/agents-kit:plan-first`, `/agents-kit:verify` and so on. Hooks load with the plugin.
+
+**Or copy into one project's `.claude/`** (no plugin):
+```bash
+git clone --depth 1 https://github.com/yehudakahana/agents-kit /tmp/agents-kit && bash /tmp/agents-kit/install.sh
+```
+
 Hooks need `jq` and bash (on Windows: Git Bash, `winget install jqlang.jq`). The CI workflow needs the Claude GitHub App and an `ANTHROPIC_API_KEY` secret.
 
 ## Design choices
