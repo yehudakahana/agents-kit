@@ -32,6 +32,17 @@ printf '#!/usr/bin/env bash\necho "1:7 error fake"; exit 1\n' > "$tmp/node_modul
 chmod +x "$tmp/node_modules/.bin/eslint"
 check "reports lint errors"    2 "$(run lint-changed.sh "{\"tool_input\":{\"file_path\":\"$tmp/a.js\"}}" "$tmp")"
 check "reports with CR path"   2 "$(run lint-changed.sh "{\"tool_input\":{\"file_path\":\"$tmp/a.js\\r\"}}" "$tmp")"
+# Clean lint: fake eslint that passes must give exit 0
+printf '#!/usr/bin/env bash\nexit 0\n' > "$tmp/node_modules/.bin/eslint"
+check "passes clean file"      0 "$(run lint-changed.sh "{\"tool_input\":{\"file_path\":\"$tmp/a.js\"}}" "$tmp")"
+
+# Monorepo: eslint only inside the package, not at the project root
+rm -rf "$tmp/node_modules"
+mkdir -p "$tmp/packages/ui/src" "$tmp/packages/ui/node_modules/.bin"
+echo 'const y = 1' > "$tmp/packages/ui/src/b.js"
+printf '#!/usr/bin/env bash\necho "1:7 error fake"; exit 1\n' > "$tmp/packages/ui/node_modules/.bin/eslint"
+chmod +x "$tmp/packages/ui/node_modules/.bin/eslint"
+check "finds package eslint"   2 "$(run lint-changed.sh "{\"tool_input\":{\"file_path\":\"$tmp/packages/ui/src/b.js\"}}" "$tmp")"
 rm -rf "$tmp"
 
 exit $fail
