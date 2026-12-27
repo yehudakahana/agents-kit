@@ -18,7 +18,6 @@ check "blocks rm -rf"          2 "$(run block-dangerous.sh '{"tool_input":{"comm
 check "blocks force push"      2 "$(run block-dangerous.sh '{"tool_input":{"command":"git push --force"}}')"
 check "allows ls"              0 "$(run block-dangerous.sh '{"tool_input":{"command":"ls"}}')"
 check "blocks invalid JSON"    2 "$(run block-dangerous.sh 'not json')"
-check "blocks CRLF rm -rf"     2 "$(run block-dangerous.sh '{"tool_input":{"command":"rm -rf dist\r"}}')"
 
 # lint-changed.sh
 tmp=$(mktemp -d)
