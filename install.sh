@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs into the current project only (./.claude). Does not touch ~/.claude.
-# Run from the root of the target repo:  bash /path/to/agent-kit/install.sh
+# Run from the root of the target repo:  bash /path/to/agents-kit/install.sh
 set -euo pipefail
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mkdir -p .claude/skills .claude/agents .claude/hooks
