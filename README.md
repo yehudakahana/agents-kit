@@ -1,4 +1,4 @@
-# agent-kit
+# agents-kit
 
 A small, general setup for working with Claude Code on any frontend repo.
 No keys, no project-specific data. Installs into the project only.
@@ -19,11 +19,11 @@ No keys, no project-specific data. Installs into the project only.
 
 ## Install
 ```bash
-git clone https://github.com/<user>/agent-kit.git /tmp/agent-kit
+git clone https://github.com/yehudakahana/agents-kit.git /tmp/agents-kit
 cd <target-repo>
-bash /tmp/agent-kit/install.sh
+bash /tmp/agents-kit/install.sh
 ```
-Hooks need `jq`. The CI workflow needs the Claude GitHub App and an `ANTHROPIC_API_KEY` secret.
+Hooks need `jq` and bash (on Windows: Git Bash, `winget install jqlang.jq`). The CI workflow needs the Claude GitHub App and an `ANTHROPIC_API_KEY` secret.
 
 ## Design choices
 - **Skills** hold team knowledge and load only when relevant.
